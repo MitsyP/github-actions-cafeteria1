@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Soporte</title>
+</head>
+<body>
+<section>
+    <div class="py-5">
+        <div class="container">
+            <h1 class="text-center fw-bold mb-5">Centro de Soporte</h1>
+            
+            <!-- Tarjetas de Ayuda -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4 border-0 shadow-sm">
+                        <i class="bi bi-headset display-4 mb-3" style="color: #8b5e3c;"></i>
+                        <h3>Soporte 24/7</h3>
+                        <p class="text-muted">Nuestro equipo está disponible para ayudarte en cualquier momento.</p>
+                        <a th:href="@{/contacto}" class="btn btn-outline-secondary mt-auto">Contactar</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4 border-0 shadow-sm">
+                        <i class="bi bi-chat-dots display-4 mb-3" style="color: #8b5e3c;"></i>
+                        <h3>Preguntas Frecuentes</h3>
+                        <p class="text-muted">Encuentra respuestas a las preguntas más comunes.</p>
+                        <a href="#faq" class="btn btn-outline-secondary mt-auto">Ver FAQ</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4 border-0 shadow-sm">
+                        <i class="bi bi-shop display-4 mb-3" style="color: #8b5e3c;"></i>
+                        <h3>Visita Nuestra Tienda</h3>
+                        <p class="text-muted">Av. Café 123, Lima - Lun a Sáb 8am - 9pm</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-outline-secondary mt-auto">Ver Mapa</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preguntas Frecuentes -->
+            <div id="faq" class="mb-5">
+                <h2 class="text-center fw-bold mb-4">Preguntas Frecuentes</h2>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item mb-3 border-0 shadow-sm">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                ¿Cuáles son sus horarios de atención?
+                            </button>
+                        </h3>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Estamos abiertos de Lunes a Sábado de 8:00 AM a 9:00 PM, y Domingos de 9:00 AM a 6:00 PM.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-3 border-0 shadow-sm">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                ¿Hacen delivery?
+                            </button>
+                        </h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                ¡Sí! Hacemos delivery en un radio de 5km. También puedes pedir por Rappi y PedidosYa.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-3 border-0 shadow-sm">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                ¿Aceptan reservas para eventos?
+                            </button>
+                        </h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Sí, aceptamos reservas para cumpleaños, reuniones empresariales y eventos especiales. Contáctanos con al menos 3 días de anticipación.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item mb-3 border-0 shadow-sm">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                ¿Tienen opciones veganas o sin gluten?
+                            </button>
+                        </h3>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                ¡Por supuesto! Contamos con leches vegetales (avena, almendra, soya) y varios postres sin gluten. Consulta con nuestro personal.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario de Contacto -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold mb-4">¿No encontraste lo que buscabas?</h2>
+                    <p class="lead mb-4 text-muted">Envíanos tu consulta y te responderemos en menos de 24 horas.</p>
+                    
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre</label>
+                                <input type="text" class="form-control" name="nombre" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Tipo de Consulta</label>
+                                <select class="form-select" name="tipo" required>
+                                    <option value="">Selecciona un tipo</option>
+                                    <option>Consulta General</option>
+                                    <option>Problema con Pedido</option>
+                                    <option>Reserva de Mesa</option>
+                                    <option>Eventos Privados</option>
+                                    <option>Otro</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Mensaje</label>
+                                <textarea class="form-control" name="mensaje" rows="5" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary px-4 py-2" style="background-color: #8b5e3c; border-color: #8b5e3c;">
+                                    <i class="bi bi-send me-2"></i>Enviar Consulta
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
